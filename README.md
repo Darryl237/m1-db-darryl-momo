@@ -8,6 +8,8 @@ Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt s�
 |---|---|---|---|
 | `000_create_schemas.sql` | `oracle-free-admin` | crée `staging`, `integration`, `mart` et leurs droits | validé le 2026-11-27 (12 droits) |
 | `001_init_staging.sql` | `oracle-free-staging` | crée la table brute `meteo_raw` | validé le 2026-11-27 |
+| `002_grant_integration_read.sql` | `oracle-free-staging` | donne à `integration` la lecture seule de `meteo_raw` | exécuté le 2026-12-07 |
+| `003_init_integration.sql` | `oracle-free-integration` | crée la table typée `meteo_observation` | exécuté le 2026-12-07 |
 
 ## Exécution
 Dans SQL Developer : ouvrir le script, choisir la connexion indiquée, puis **F5**.
@@ -20,6 +22,18 @@ SELECT grantee, privilege FROM dba_sys_privs
 WHERE grantee IN ('STAGING', 'INTEGRATION', 'MART')
 ORDER BY grantee, privilege;
 ```
+
+## Vérification des scripts 002 et 003
+Connecté en `integration` : la lecture de la table brute doit fonctionner, l'écriture être refusée.
+
+```sql
+SELECT count(*) FROM staging.meteo_raw;                 -- un nombre : lecture autorisée
+DELETE FROM staging.meteo_raw;                          -- ORA-41900 : droit DELETE manquant (écriture refusée)
+SELECT column_name, data_type FROM user_tab_columns
+WHERE table_name = 'METEO_OBSERVATION' ORDER BY column_id;
+```
+
+Le chargement de `meteo_observation` (requête `MERGE`) n'est pas ici : c'est une opération répétée, elle vit dans le dépôt `meteo-ingestion` (`load_integration.py`).
 
 ## Conventions
 - Nommage : `NNN_description.sql`, numéros croissants.
