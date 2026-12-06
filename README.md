@@ -1,20 +1,20 @@
-# meteo-sql
+# m1-db-darryl-momo
 
-Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt séparé `meteo-ingestion`.
+Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt séparé [m1-ingestion-darryl-momo](https://github.com/Darryl237/m1-ingestion-darryl-momo).
 
-## Scripts (à exécuter dans l'ordre)
+## Migrations (dossier `migrations/`, à appliquer dans l'ordre des numéros)
 
 | Script | Connexion | Rôle | État |
 |---|---|---|---|
 | `000_create_schemas.sql` | `oracle-free-admin` | crée `staging`, `integration`, `mart` et leurs droits | validé le 2026-11-27 (12 droits) |
-| `001_init_staging.sql` | `oracle-free-staging` | crée la table brute `meteo_raw` | validé le 2026-11-27 |
+| `001_staging_meteo_raw.sql` | `oracle-free-staging` | crée la table brute `meteo_raw` | validé le 2026-11-27 |
 | `002_grant_integration_read.sql` | `oracle-free-staging` | donne à `integration` la lecture seule de `meteo_raw` | exécuté le 2026-12-07 |
 | `003_init_integration.sql` | `oracle-free-integration` | crée la table typée `meteo_observation` | exécuté le 2026-12-07 |
 | `004_grant_mart_read.sql` | `oracle-free-integration` | donne à `mart` la lecture seule de `meteo_observation` | exécuté le 2026-12-07 |
 | `005_init_mart.sql` | `oracle-free-mart` | crée la synthèse quotidienne `meteo_quotidienne` | exécuté le 2026-12-07 |
 
 ## Exécution
-Dans SQL Developer : ouvrir le script, choisir la connexion indiquée, puis **F5**.
+Dans SQL Developer : ouvrir le script du dossier `migrations/`, choisir la connexion indiquée, puis **F5**.
 
 ## Vérification du script 000
 Résultat attendu : 12 lignes, soit 4 droits par schéma.
@@ -35,7 +35,7 @@ SELECT column_name, data_type FROM user_tab_columns
 WHERE table_name = 'METEO_OBSERVATION' ORDER BY column_id;
 ```
 
-Le chargement de `meteo_observation` (requête `MERGE`) n'est pas ici : c'est une opération répétée, elle vit dans le dépôt `meteo-ingestion` (`load_integration.py`).
+Le chargement de `meteo_observation` (requête `MERGE`) n'est pas ici : c'est une opération répétée, elle vit dans le dépôt `m1-ingestion-darryl-momo` (`ingest/integration.py`).
 
 ## Vérification des scripts 004 et 005
 Connecté en `mart` :
@@ -47,7 +47,7 @@ FROM meteo_quotidienne ORDER BY jour DESC;              -- rempli après le char
 ```
 
 ## Conventions
-- Nommage : `NNN_description.sql`, numéros croissants.
+- Nommage : `migrations/NNN_description.sql`, numéros croissants.
 - Un script déjà appliqué et fusionné n'est plus modifié : on en ajoute un nouveau.
 - Aucun mot de passe réel. Ceux du script 000 sont des valeurs d'exercice, pour une base locale uniquement.
 
