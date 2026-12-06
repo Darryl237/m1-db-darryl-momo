@@ -10,6 +10,8 @@ Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt s�
 | `001_init_staging.sql` | `oracle-free-staging` | crée la table brute `meteo_raw` | validé le 2026-11-27 |
 | `002_grant_integration_read.sql` | `oracle-free-staging` | donne à `integration` la lecture seule de `meteo_raw` | exécuté le 2026-12-07 |
 | `003_init_integration.sql` | `oracle-free-integration` | crée la table typée `meteo_observation` | exécuté le 2026-12-07 |
+| `004_grant_mart_read.sql` | `oracle-free-integration` | donne à `mart` la lecture seule de `meteo_observation` | exécuté le 2026-12-07 |
+| `005_init_mart.sql` | `oracle-free-mart` | crée la synthèse quotidienne `meteo_quotidienne` | exécuté le 2026-12-07 |
 
 ## Exécution
 Dans SQL Developer : ouvrir le script, choisir la connexion indiquée, puis **F5**.
@@ -34,6 +36,15 @@ WHERE table_name = 'METEO_OBSERVATION' ORDER BY column_id;
 ```
 
 Le chargement de `meteo_observation` (requête `MERGE`) n'est pas ici : c'est une opération répétée, elle vit dans le dépôt `meteo-ingestion` (`load_integration.py`).
+
+## Vérification des scripts 004 et 005
+Connecté en `mart` :
+
+```sql
+SELECT count(*) FROM integration.meteo_observation;     -- lecture autorisée
+SELECT jour, nb_observations, temperature_min_c, temperature_moy_c, temperature_max_c
+FROM meteo_quotidienne ORDER BY jour DESC;              -- rempli après le chargement
+```
 
 ## Conventions
 - Nommage : `NNN_description.sql`, numéros croissants.
