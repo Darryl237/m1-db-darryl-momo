@@ -14,6 +14,7 @@ Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt s�
 | `005_init_mart.sql` | `oracle-free-mart` | crée la synthèse quotidienne `meteo_quotidienne` | exécuté le 2026-12-07 |
 | `006_staging_github_issues_raw.sql` | `oracle-free-staging` | crée la table brute `github_issues_raw` (TP 1) | exécuté le 2026-12-15 |
 | `007_staging_checkpoints.sql` | `oracle-free-staging` | crée la table `checkpoints` : où chaque connecteur reprend (TP 2) | exécuté le 2026-12-15 |
+| `008_staging_arbres_raw.sql` | `oracle-free-staging` | crée la table brute `arbres_raw` : arbres de Paris, source sale pour le TP 3 | exécuté le 2026-12-15 |
 
 Numérotation : les migrations de la séance 2 fournies par l'enseignant s'appellent 002 à 004 ; ces numéros étant déjà pris dans ce dépôt (chaîne météo), la table `checkpoints` est ici `007`. La table `github_issues_raw` existe déjà (`006`), le script fourni pour elle n'est donc pas repris.
 
