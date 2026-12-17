@@ -21,6 +21,10 @@ Scripts SQL Oracle du projet météo. Le code d'ingestion est dans le dépôt s�
 | `012_grant_mart_arbres.sql` | `oracle-free-integration` | donne à `mart` la lecture seule de `arbre` (TP 3) | exécuté le 2026-12-17 |
 | `013_mart_arbres_par_arrondissement.sql` | `oracle-free-mart` | crée `arbres_par_arrondissement`, avec `nb_arbres` (TP 3) | exécuté le 2026-12-17 |
 | `014_staging_commandes_raw.sql` | `oracle-free-staging` | crée la table brute `commandes_raw` : commandes PostgreSQL (TP 2) | exécuté le 2026-12-17 |
+| `015_grant_integration_commandes.sql` | `oracle-free-staging` | `integration` peut lire `commandes_raw` | exécuté le 2026-12-17 |
+| `016_integration_commande.sql` | `oracle-free-integration` | crée `commande`, une ligne par commande (TP 4) | exécuté le 2026-12-17 |
+| `017_grant_mart_commande.sql` | `oracle-free-integration` | `mart` peut lire `commande` | exécuté le 2026-12-17 |
+| `018_mart_commandes_par_jour.sql` | `oracle-free-mart` | crée `commandes_par_jour` | exécuté le 2026-12-17 |
 
 Numérotation : les migrations de la séance 2 fournies par l'enseignant s'appellent 002 à 004 ; ces numéros étant déjà pris dans ce dépôt (chaîne météo), la table `checkpoints` est ici `007`. La table `github_issues_raw` existe déjà (`006`), le script fourni pour elle n'est donc pas repris.
 
